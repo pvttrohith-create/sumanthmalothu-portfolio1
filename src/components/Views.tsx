@@ -66,12 +66,13 @@ export function HomeView({
       >
         {/* Mobile: Clean unobstructed photo banner above the copy (zero text on face) */}
         <div
-          aria-hidden="true"
           className="relative md:hidden w-full h-[46svh] min-h-[300px] max-h-[420px] overflow-hidden bg-[#140408]"
         >
           <img
             src="/assets/aistudio/IMG_4224_4aef4581.JPG"
-            alt=""
+            alt="Sumanth Malothu, video editor"
+            width={1066}
+            height={1600}
             referrerPolicy="no-referrer"
             fetchPriority="high"
             decoding="async"
@@ -83,13 +84,14 @@ export function HomeView({
         {/* Tablet & Desktop: Background photo positioned strictly on the right side */}
         <div
           ref={bgRef}
-          aria-hidden="true"
           className="hidden md:block absolute inset-y-0 right-0 w-[50%] lg:w-[48%] xl:w-[46%] pointer-events-none transition-transform duration-500 ease-out will-change-transform overflow-hidden"
           style={{ transform: 'scale(1.01)' }}
         >
           <img
             src="/assets/aistudio/IMG_4224_4aef4581.JPG"
-            alt=""
+            alt="Sumanth Malothu, video editor"
+            width={1066}
+            height={1600}
             referrerPolicy="no-referrer"
             fetchPriority="high"
             decoding="async"

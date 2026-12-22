@@ -1,0 +1,6 @@
+{
+  "name": "Sumanth Malothu — Video Editor",
+  "description": "Portfolio website for Sumanth Malothu, a video editor crafting Instagram reels, text-on-beat edits, ride films, and trip recaps.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

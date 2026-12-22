@@ -1,0 +1,287 @@
+@import "tailwindcss";
+
+:root {
+  --background: #140408;
+  --background-void: #0B0205;
+  --surface: #210810;
+  --surface-hover: #2A0B15;
+  --border: #421523;
+  --border-subtle: rgba(250, 242, 244, 0.1);
+  --foreground: #FAF2F4;
+  --foreground-secondary: #E6CFD6;
+  --muted: #BFA0AA;
+  --primary: #9E2244;
+  --primary-hover: #B82A51;
+  --primary-ink: #FAF2F4;
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tc {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+  }
+}
+
+/* =========================================================
+   AMBER EDITORIAL BUTTONS & SURFACES
+   ========================================================= */
+.btn-amber {
+  background-color: var(--primary);
+  color: var(--primary-ink);
+  font-weight: 600;
+  border-radius: 9999px;
+  transition:
+    background-color 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-amber:hover {
+  background-color: var(--primary-hover);
+  transform: translate3d(0, -1px, 0);
+}
+
+.btn-amber:active {
+  transform: translate3d(0, 0, 0);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  font-weight: 500;
+  border-radius: 9999px;
+  transition:
+    border-color 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-outline:hover {
+  border-color: rgba(250, 242, 244, 0.42);
+  background-color: rgba(250, 242, 244, 0.05);
+  transform: translate3d(0, -1px, 0);
+}
+
+/* =========================================================
+   CINEMA SPLIT-SHUTTER INTRO (DEEP BURGUNDY EDITION)
+   ========================================================= */
+@keyframes shutter-bloom {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.75); }
+  55% { opacity: 0.9; transform: translate(-50%, -50%) scale(1.06); }
+  100% { opacity: 0.72; transform: translate(-50%, -50%) scale(1.12); }
+}
+
+.shutter-bloom {
+  animation: shutter-bloom 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes shutter-seam-draw {
+  0% { transform: scaleX(0); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0.95; }
+}
+
+.shutter-seam {
+  transform-origin: center;
+  animation: shutter-seam-draw 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+@keyframes shutter-title-top {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 112%, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0%, 0);
+  }
+}
+
+@keyframes shutter-title-bottom {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -112%, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0%, 0);
+  }
+}
+
+.shutter-first {
+  display: inline-block;
+  animation: shutter-title-top 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both;
+}
+
+.shutter-last {
+  display: inline-block;
+  animation: shutter-title-bottom 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.34s both;
+}
+
+@keyframes shutter-meta-in {
+  0% { opacity: 0; transform: translate3d(0, 8px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.shutter-meta {
+  animation: shutter-meta-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.52s both;
+}
+
+@keyframes shutter-corner-in {
+  0% { opacity: 0; transform: scale(0.94); }
+  100% { opacity: 0.75; transform: scale(1); }
+}
+
+.shutter-frame {
+  animation: shutter-corner-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both;
+}
+
+@keyframes shutter-panel-up {
+  0% { transform: translate3d(0, 0%, 0); }
+  100% { transform: translate3d(0, -101%, 0); }
+}
+
+@keyframes shutter-panel-down {
+  0% { transform: translate3d(0, 0%, 0); }
+  100% { transform: translate3d(0, 101%, 0); }
+}
+
+.shutter-exit-top {
+  animation: shutter-panel-up 0.72s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+.shutter-exit-bottom {
+  animation: shutter-panel-down 0.72s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+@keyframes shutter-fade-out {
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.96); }
+}
+
+.shutter-content-exit {
+  animation: shutter-fade-out 0.36s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* =========================================================
+   VIEW & CONTENT TRANSITIONS (COMPOSITOR-ONLY)
+   ========================================================= */
+@keyframes view-fade-up {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.view-enter {
+  animation: view-fade-up 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Hero subtle entrance after intro */
+.hero-stagger {
+  opacity: 0;
+}
+
+.site-ready .hero-stagger {
+  animation: view-fade-up 0.56s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Section marquee ribbon */
+@keyframes amber-marquee {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.amber-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: amber-marquee 32s linear infinite;
+  will-change: transform;
+}
+
+/* Modal & Drawer entrances */
+@keyframes modal-fade {
+  0% { opacity: 0; transform: scale(0.97); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.modal-animate {
+  animation: modal-fade 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes drawer-in {
+  0% { transform: translate3d(100%, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+.drawer-animate {
+  animation: drawer-in 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Subtle project hover image zoom */
+.project-media-zoom {
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.group:hover .project-media-zoom {
+  transform: scale(1.035);
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .hero-stagger {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
